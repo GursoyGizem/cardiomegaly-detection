@@ -46,6 +46,40 @@ Test seti üzerinde mAP@0.5, mAP@0.5:0.95, precision, recall ve IoU
 dağılımını hesaplar; PR eğrisi, confusion matrix ve örnek tahmin
 görsellerini `results/` klasörüne kaydeder.
 
+## Sonuçlar
+
+YOLOv8n modeli, CTR (kardiyotorasik oran) tabanlı stratified 5-fold çapraz
+doğrulama ile 30 epoch eğitilmiştir. 5 kat üzerindeki ortalama ± standart
+sapma değerleri:
+
+| Metrik        | Ortalama | Std. Sapma |
+|---------------|----------|------------|
+| mAP@0.5       | 0.9879   | 0.0018     |
+| mAP@0.5:0.95  | 0.7680   | 0.0107     |
+| Precision     | 0.9768   | 0.0050     |
+| Recall        | 0.9685   | 0.0077     |
+
+Yani model, doğrulama setlerinde **~%98.8 mAP@0.5** ve **~%97-98 precision/recall**
+ile kalp ve toraks sınırlarını yüksek doğrulukla tespit etmektedir.
+
+![Fold bazında metrik karşılaştırması](assets/kfold_metrics_comparison.png)
+![5 kat ortalama/std özet tablosu](assets/kfold_summary_table.png)
+
+En iyi kat (fold_2) için karışıklık matrisi ve IoU dağılımı:
+
+![Normalize edilmiş karışıklık matrisi](assets/confusion_matrix_normalized.png)
+![IoU dağılımı (ortalama=0.870)](assets/iou_distribution.png)
+
+Örnek tahmin görselleri (leftheart, rightheart, thorax kutuları):
+
+<p>
+  <img src="assets/sample_prediction_1.jpg" width="180" />
+  <img src="assets/sample_prediction_2.jpg" width="180" />
+  <img src="assets/sample_prediction_3.jpg" width="180" />
+</p>
+
+Detaylı analiz ve tartışma için bkz. [kardiyomegali_final_rapor.docx](kardiyomegali_final_rapor.docx).
+
 ## Proje Yapısı
 
 ```
@@ -55,8 +89,11 @@ cardiomegaly-detection/
 │   └── dataset/    # düzenlenmiş YOLO formatı (train/valid/test)
 ├── scripts/
 │   ├── organize_dataset.py
+│   ├── kfold_split.py
 │   ├── train.py
+│   ├── train_kfold.py
 │   └── evaluate.py
+├── assets/         # README için örnek sonuç görselleri
 ├── runs/           # eğitim çıktıları
 ├── results/        # değerlendirme metrikleri ve grafikler
 └── requirements.txt
