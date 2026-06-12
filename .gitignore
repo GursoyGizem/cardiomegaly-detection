@@ -1,0 +1,7 @@
+data/raw/
+data/dataset/
+runs/
+results/
+*.pt
+__pycache__/
+.venv/
