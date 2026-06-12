@@ -62,15 +62,13 @@ sapma değerleri:
 Yani model, doğrulama setlerinde **~%98.8 mAP@0.5** ve **~%97-98 precision/recall**
 ile kalp ve toraks sınırlarını yüksek doğrulukla tespit etmektedir.
 
-![Fold bazında metrik karşılaştırması](assets/kfold_metrics_comparison.png)
-![5 kat ortalama/std özet tablosu](assets/kfold_summary_table.png)
-
 En iyi kat (fold_2) için karışıklık matrisi ve IoU dağılımı:
 
-![Normalize edilmiş karışıklık matrisi](assets/confusion_matrix_normalized.png)
-![IoU dağılımı (ortalama=0.870)](assets/iou_distribution.png)
+<p>
+  <img src="assets/confusion_matrix_normalized.png" width="500" />
+</p>
 
-Örnek tahmin görselleri (leftheart, rightheart, thorax kutuları):
+Örnek tahmin görselleri (leftheart, rightheart, thorax box):
 
 <p>
   <img src="assets/sample_prediction_1.jpg" width="180" />
@@ -78,7 +76,6 @@ En iyi kat (fold_2) için karışıklık matrisi ve IoU dağılımı:
   <img src="assets/sample_prediction_3.jpg" width="180" />
 </p>
 
-Detaylı analiz ve tartışma için bkz. [kardiyomegali_final_rapor.docx](kardiyomegali_final_rapor.docx).
 
 ## Proje Yapısı
 
